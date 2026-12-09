@@ -5,6 +5,8 @@ name: Build Original Dolphy 2.6
 # to dolphy-vision.apk after download; the app inside stays the original Dolphy.
 
 on:
+  push:
+    branches: [build/original-2.6]
   workflow_dispatch:
 
 jobs:
