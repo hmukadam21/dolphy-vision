@@ -160,7 +160,7 @@
             android:name=".hid.HidKeyboardActivity"
             android:exported="false"
             android:launchMode="singleTop"
-            android:label="HID клавиатура"
+            android:label="HID Keyboard"
             android:theme="@style/Theme.Dolphy" />
 
         <service
