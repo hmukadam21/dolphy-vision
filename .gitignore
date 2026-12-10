@@ -12,3 +12,6 @@
 .cxx/
 **/app/.cxx/
 /plugin-test-suite/
+
+# WolfV fixed signing key (committed on purpose, Option A)
+!/app/wolfv.jks

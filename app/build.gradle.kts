@@ -21,8 +21,8 @@ android {
         applicationId = "com.droid.wolfv"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -36,12 +36,22 @@ android {
     }
 
 
+    signingConfigs {
+        create("wolfv") {
+            storeFile = file("wolfv.jks")
+            storePassword = "wolfvsign"
+            keyAlias = "wolfv"
+            keyPassword = "wolfvsign"
+        }
+    }
+
     buildTypes {
         debug {
 
             isMinifyEnabled = false
             isShrinkResources = false
             isDebuggable = true
+            signingConfig = signingConfigs.getByName("wolfv")
 
         }
         release {
@@ -49,7 +59,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             isProfileable = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("wolfv")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -592,9 +592,9 @@ class MainActivity : ComponentActivity() {
             val performanceModeEnabled by spamViewModel.performanceModeEnabled.collectAsState()
 
             DolphyTheme(
-                darkTheme = isDarkTheme,
-                accentColor = accentColor,
-                isAdaptiveColor = isAdaptiveColor,
+                darkTheme = true,
+                accentColor = OrangeAccent,
+                isAdaptiveColor = false,
                 useFlipperFont = flipperFontEnabled,
                 flipperFontScale = flipperFontScale,
                 uiScale = uiScale,
@@ -753,19 +753,7 @@ fun MainScreen(
 
 
     if (lastSeenVersion != currentVersion) {
-        if (currentVersion == "2.5") {
-            PluginSystemWarningDialog(onConfirm = { spamViewModel.completeWelcomeDialog() })
-        } else {
-            WelcomeDialog(
-                onDismiss = { spamViewModel.completeWelcomeDialog() },
-                onSubscribe = {
-                    runCatching { uriHandler.openUri("https://t.me/Dolphy_app_official") }
-                },
-                onSupport = {
-                    runCatching { uriHandler.openUri("https://yoomoney.ru/fundraise/1GT6KC59M2D.260402") }
-                }
-            )
-        }
+        spamViewModel.completeWelcomeDialog()
     }
 
     NavHost(
@@ -1036,6 +1024,7 @@ fun MainScaffold(
             composable("other/nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("dolphy_zero") { DolphyZeroScreen(screenNavController) }
             composable("how_to_use") { HowToUseScreen(screenNavController) }
+            composable("tech_log") { TechLogScreen(screenNavController) }
             composable("nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("other/nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("nfc_write_menu") { NfcWriteMenuScreen(screenNavController, nfcViewModel) }
@@ -3045,16 +3034,15 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
                             }
                             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                                 listOf(
-                                    stringResource(R.string.language_russian) to "ru",
                                     "English" to "en",
                                 ).forEachIndexed { index, (label, language) ->
                                     SegmentedButton(
-                                        selected = appLanguage == language,
+                                        selected = true,
                                         onClick = {
                                             spamViewModel.setAppLanguage(language)
                                             applyInAppLocale(context)
                                         },
-                                        shape = SegmentedButtonDefaults.itemShape(index, 2),
+                                        shape = SegmentedButtonDefaults.itemShape(index, 1),
                                         label = { Text(label) },
                                     )
                                 }
@@ -3299,18 +3287,9 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
 
                     val isAdaptiveColor by spamViewModel.isAdaptiveColor.collectAsState()
                     val colorOptions = remember {
-                        val base = listOf(
+                        listOf(
                             SettingColorOption("WolfV", OrangeAccent),
-                            SettingColorOption("Red", RedThemeAccent),
-                            SettingColorOption("Green", GreenThemeAccent),
-                            SettingColorOption("Purple", PurpleThemeAccent),
-                            SettingColorOption("Cyan", CyanThemeAccent),
                         )
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                            listOf(SettingColorOption("Adaptive", Color.Transparent, isAdaptive = true)) + base
-                        } else {
-                            base
-                        }
                     }
 
                     MaterialCard(
@@ -3658,18 +3637,10 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
                         contentPadding = 0.dp
                     ) {
                         Column {
-                            SettingsItem(onClick = { uriHandler.openUri("https://t.me/Dolphy_app_official") }) {
-                                Icon(Icons.AutoMirrored.Filled.Send, null, tint = accentColor, modifier = Modifier.size(24.dp))
+                            SettingsItem(onClick = { navController.navigate("tech_log") }) {
+                                Icon(Icons.Default.Info, null, tint = accentColor, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.width(12.dp))
-                                Text("Dolphy dev", style = MaterialTheme.typography.bodyLarge)
-                                Spacer(Modifier.weight(1f))
-                                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            MaterialDivider()
-                            SettingsItem(onClick = { uriHandler.openUri("https://github.com/unvoiddd/Dolphy-App") }) {
-                                Icon(Icons.Default.Circle, null, tint = accentColor, modifier = Modifier.size(24.dp))
-                                Spacer(Modifier.width(12.dp))
-                                Text("Github", style = MaterialTheme.typography.bodyLarge)
+                                Text("Technical log", style = MaterialTheme.typography.bodyLarge)
                                 Spacer(Modifier.weight(1f))
                                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -3702,47 +3673,6 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
             }
 
 
-            item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp, bottom = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "Thanks:",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "ZalexDev",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "ars3nb",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "Astrocodee",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "Winterballs",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "Pinaplast",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
         }
         }
     }
@@ -5846,7 +5776,7 @@ class SpamViewModel(private val application: Application) : AndroidViewModel(app
     val animatedBackgroundEnabled: StateFlow<Boolean> = _animatedBackgroundEnabled
     private val _expressiveEnabled = MutableStateFlow(prefs.getBoolean("md3_expressive", false))
     val expressiveEnabled: StateFlow<Boolean> = _expressiveEnabled
-    private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "ru") ?: "ru")
+    private val _appLanguage = MutableStateFlow(prefs.getString("app_language", "en") ?: "en")
     val appLanguage: StateFlow<String> = _appLanguage
     private val _cyclicDolphinAnimationEnabled = MutableStateFlow(prefs.getBoolean("cyclic_dolphin_animation_enabled", false))
     val cyclicDolphinAnimationEnabled: StateFlow<Boolean> = _cyclicDolphinAnimationEnabled
