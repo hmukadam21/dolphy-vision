@@ -1,5 +1,13 @@
 package com.droid.wolfv
 
+import android.os.Build
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import coil.ImageLoader
+import coil.compose.AsyncImage
+import coil.decode.GifDecoder
+import coil.decode.ImageDecoderDecoder
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -65,7 +73,48 @@ fun SplashScreen(
         onSplashComplete()
     }
 
-    MatrixSplashContent()
+    val context = LocalContext.current
+    val imageLoader = remember {
+        ImageLoader.Builder(context)
+            .components {
+                if (Build.VERSION.SDK_INT >= 28) add(ImageDecoderDecoder.Factory())
+                else add(GifDecoder.Factory())
+            }
+            .build()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF000616)),
+        contentAlignment = Alignment.Center
+    ) {
+        AsyncImage(
+            model = R.raw.wolf_splash,
+            contentDescription = null,
+            imageLoader = imageLoader,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Text(
+            text = "WolfV",
+            color = Color.White,
+            fontSize = 40.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 3.sp,
+            style = MaterialTheme.typography.headlineLarge.merge(
+                TextStyle(
+                    shadow = Shadow(
+                        color = Color(0xFF639DF0),
+                        blurRadius = 32f
+                    )
+                )
+            ),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 72.dp)
+        )
+    }
 }
 
 private data class MatrixGlyph(
