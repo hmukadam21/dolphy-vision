@@ -87,8 +87,8 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
                     ?: "imported.html"
                 val text = context.contentResolver.openInputStream(uri)?.use {
                     it.bufferedReader(Charsets.UTF_8).readText()
-                } ?: throw IllegalStateException("Не удалось прочитать файл")
-                if (text.isBlank()) throw IllegalStateException("Пустой HTML")
+                } ?: throw IllegalStateException("Could not read the file")
+                if (text.isBlank()) throw IllegalStateException("Empty HTML")
 
                 val dir = File(context.filesDir, "qr_spoofer")
                 if (!dir.exists()) dir.mkdirs()
@@ -104,11 +104,11 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
                     _customHtmlName.value = name
                     _pageType.value = KtorServerManager.PAGE_CUSTOM_HTML
                     applyCustomHtmlToServer(QrSpooferService.serverManager)
-                    _logs.value = (listOf("Импортирован HTML: $name (${text.length} символов)") + _logs.value).take(80)
+                    _logs.value = (listOf("HTML imported: $name (${text.length} characters)") + _logs.value).take(80)
                 }
             } catch (e: Exception) {
                 launch(Dispatchers.Main) {
-                    _logs.value = (listOf("Ошибка импорта HTML: ${e.message}") + _logs.value).take(80)
+                    _logs.value = (listOf("HTML import error: ${e.message}") + _logs.value).take(80)
                 }
             }
         }
@@ -138,11 +138,11 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
 
                 launch(Dispatchers.Main) {
                     loadCustomAudioList()
-                    _logs.value = (listOf("Добавлено аудио: $fileName") + _logs.value).take(50)
+                    _logs.value = (listOf("Audio added: $fileName") + _logs.value).take(50)
                 }
             } catch (e: Exception) {
                 launch(Dispatchers.Main) {
-                    _logs.value = (listOf("Ошибка добавления аудио: ${e.message}") + _logs.value).take(50)
+                    _logs.value = (listOf("Error adding audio: ${e.message}") + _logs.value).take(50)
                 }
             }
         }
@@ -171,7 +171,7 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
         if (type == KtorServerManager.PAGE_CUSTOM_HTML) {
             val f = customHtmlFile()
             if (!f.exists()) {
-                _logs.value = (listOf("Сначала импортируйте HTML-файл") + _logs.value).take(80)
+                _logs.value = (listOf("Import an HTML file first") + _logs.value).take(80)
                 return
             }
         }
@@ -186,16 +186,16 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
 
     fun startServer() {
         if (_isStarted.value && QrSpooferService.serverManager != null) {
-            _logs.value = (listOf("Локальный сервер уже работает") + _logs.value).take(80)
+            _logs.value = (listOf("Local server is already running") + _logs.value).take(80)
             return
         }
 
         val localIp = getLocalIpAddress()
         if (localIp == null) {
             _logs.value = listOf(
-                "Локальная сеть не найдена",
-                "Подключитесь к Wi-Fi, Ethernet или точке доступа и повторите запуск",
-                "Интернет и внешние серверы не используются",
+                "Local network not found",
+                "Connect to Wi-Fi, Ethernet or a hotspot and start again",
+                "Internet and external servers are not used",
             )
             return
         }
@@ -203,9 +203,9 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
         _isStarted.value = true
         _serverIp.value = null
         _logs.value = listOf(
-            "Запуск локального сервера…",
-            "Режим: только локальная сеть",
-            "Внешние серверы и туннели отключены",
+            "Starting local server…",
+            "Mode: local network only",
+            "External servers and tunnels are disabled",
         )
 
         startJob?.cancel()
@@ -225,8 +225,8 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
                     launch(Dispatchers.Main) {
                         _logs.value = (
                             listOf(
-                                "ОШИБКА: локальный сервер не стартовал",
-                                "Порты 8080–8110 заняты или health не ответил",
+                                "ERROR: local server did not start",
+                                "Ports 8080–8110 busy or health did not respond",
                             ) + _logs.value
                             ).take(80)
                         _isStarted.value = false
@@ -240,8 +240,8 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
                     _serverIp.value = "$localIp:$startedPort"
                     _logs.value = (
                         listOf(
-                            "Локальный сервер готов: $localUrl",
-                            "QR доступен только устройствам в этой локальной сети",
+                            "Local server ready: $localUrl",
+                            "QR is available only to devices on this local network",
                         ) + _logs.value
                         ).take(80)
                 }
@@ -263,7 +263,7 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
                 throw e
             } catch (e: Exception) {
                 launch(Dispatchers.Main) {
-                    _logs.value = (listOf("ОШИБКА: ${e.message}") + _logs.value).take(80)
+                    _logs.value = (listOf("ERROR: ${e.message}") + _logs.value).take(80)
                     _isStarted.value = false
                 }
             }
@@ -287,7 +287,7 @@ class QrAudioSpooferViewModel(application: Application) : AndroidViewModel(appli
             getApplication<Application>().stopService(intent)
         } catch (_: Exception) {
         }
-        _logs.value = (listOf("Сервер остановлен") + _logs.value).take(80)
+        _logs.value = (listOf("Server stopped") + _logs.value).take(80)
     }
 
     fun sendCommand(command: String) {

@@ -172,7 +172,7 @@ private data class HubLanHost(
     val isSelf: Boolean = false,
 )
 
-private const val STOCK_GROUP_NAME = "Стоковые пароли"
+private const val STOCK_GROUP_NAME = "Default passwords"
 
 @Serializable
 private data class PasswordGroupDto(
@@ -433,14 +433,14 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
         val isHostTarget = !targetIp.isNullOrBlank()
         val isRouterMode = !isHostTarget || primaryIp == gateway
         if (isHostTarget && !isRouterMode) {
-            appendLog("Подготовка L3/L4 flood → $primaryIp")
-            appendLog("Режим: устройство + DNS/NAT роутера")
+            appendLog("Preparing L3/L4 flood → $primaryIp")
+            appendLog("Mode: device + router DNS/NAT")
         } else {
             appendLog(context.getString(R.string.network_hub_log_prepare))
-            appendLog("Режим: роутер — DNS-резолвер + NAT + канал")
+            appendLog("Mode: router — DNS resolver + NAT + channel")
         }
         if (selectedTargetLabel.isNotBlank()) {
-            appendLog("Цель: $selectedTargetLabel")
+            appendLog("Target: $selectedTargetLabel")
         }
         if (dhcpDns.isNotEmpty()) {
             appendLog("DHCP DNS: ${dhcpDns.joinToString()}")
@@ -456,7 +456,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                 .apply { acquire() }
         }.getOrNull()
         if (wakeLock != null || wifiLock != null) {
-            appendLog("Удержание радио: WakeLock/WifiLock активны")
+            appendLog("Radio hold: WakeLock/WifiLock active")
         }
 
         val job = scope.launch(Dispatchers.IO) {
@@ -465,7 +465,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
             val primaryAddr = runCatching { InetAddress.getByName(primaryIp) }.getOrNull()
             if (primaryAddr == null) {
                 withContext(Dispatchers.Main) {
-                    appendLog("Не удалось резолвить $primaryIp")
+                    appendLog("Could not resolve $primaryIp")
                 }
                 return@launch
             }
@@ -509,7 +509,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                 if (isRouterMode) {
                     appendLog("NAT exhaust → ${externalHosts.size} WAN hosts · bandwidth streams")
                 }
-                appendLog("Half-open SYN × ${if (isRouterMode) 10 else 18} · SSDP/mDNS/SNMP рефлексия")
+                appendLog("Half-open SYN × ${if (isRouterMode) 10 else 18} · SSDP/mDNS/SNMP reflection")
             }
 
             val localUdpPorts = intArrayOf(53, 67, 68, 123, 1900, 5353, 161, 137, 138)
@@ -847,15 +847,15 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
             if (gateway != null) {
                 hosts[gateway] = HubLanHost(
                     ip = gateway,
-                    title = "Шлюз / роутер",
-                    subtitle = "DNS · DHCP · интернет",
+                    title = "Gateway / router",
+                    subtitle = "DNS · DHCP · internet",
                     isGateway = true,
                 )
             }
             if (self != null) {
                 hosts[self] = HubLanHost(
                     ip = self,
-                    title = "Это устройство",
+                    title = "This device",
                     subtitle = "вы",
                     isSelf = true,
                 )
@@ -937,7 +937,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                         ),
                 )
                 lanScanning = false
-                appendLog("Найдено устройств: ${lanHosts.size}")
+                appendLog("Devices found: ${lanHosts.size}")
             }
         }
     }
@@ -1309,8 +1309,8 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                                 contentPadding = 0.dp
                             ) {
                                 SignalRow(
-                                    title = "DoS устройства",
-                                    description = "DoS конкретного устройства в сети",
+                                    title = "Device DoS",
+                                    description = "DoS of a specific device on the network",
                                     icon = Icons.Default.WifiOff,
                                     accentColor = Color(0xFFFF6D00),
                                     onClick = {
@@ -1369,12 +1369,12 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Text(
-                                text = "DoS устройства",
+                                text = "Device DoS",
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                text = "Выберите устройство в сети «${currentDialogNetwork.ssid}»",
+                                text = "Select a device on the network “${currentDialogNetwork.ssid}”",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1385,14 +1385,14 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                                 ) {
                                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                                     Text(
-                                        "Сканирование сети… ${lanHosts.size}",
+                                        "Scanning network… ${lanHosts.size}",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
                                 }
                             } else {
                                 Text(
-                                    "Найдено: ${lanHosts.size}",
+                                    "Found: ${lanHosts.size}",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -1408,7 +1408,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                                 if (lanHosts.isEmpty() && !lanScanning) {
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         Text(
-                                            "Устройства не найдены.\nПодключитесь к этой Wi‑Fi сети.",
+                                            "No devices found.\nConnect to this Wi‑Fi network.",
                                             textAlign = TextAlign.Center,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -1492,7 +1492,7 @@ fun NetworkDiagnosticHubScreen(navController: NavController) {
                                     enabled = !lanScanning,
                                     modifier = Modifier.weight(1f),
                                 ) {
-                                    Text("Обновить")
+                                    Text("Refresh")
                                 }
                             }
                         }

@@ -299,7 +299,7 @@ fun NfcWaitScreen(navController: NavController, viewModel: NfcViewModel) {
                         }
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = if(nfcReady) "Приложите метку к телефону" else "NFC недоступен",
+                            text = if(nfcReady) "Hold the tag to the phone" else "NFC unavailable",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.SemiBold,
@@ -307,9 +307,9 @@ fun NfcWaitScreen(navController: NavController, viewModel: NfcViewModel) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = if(nfcReady) {
-                                if (rootMode) "Ожидание NFC… (root)" else "Ожидание NFC..."
+                                if (rootMode) "Waiting for NFC… (root)" else "Waiting for NFC..."
                             } else {
-                                "Включите NFC в настройках телефона"
+                                "Enable NFC in your phone settings"
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -400,17 +400,17 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                     item {
                         SectionCard(title = stringResource(R.string.nfc_section_main)) {
                             KeyValue("UID (hex)", scan!!.uidHex)
-                            KeyValue("Технологии", scan!!.techListCsv)
-                            KeyValue("Writable", scan!!.writable?.let { if(it) "Да" else "Нет" } ?: "—")
-                            KeyValue("Размер памяти", scan!!.maxSizeBytes?.let { "$it bytes" } ?: "—")
+                            KeyValue("Technologies", scan!!.techListCsv)
+                            KeyValue("Writable", scan!!.writable?.let { if(it) "Yes" else "No" } ?: "—")
+                            KeyValue("Memory size", scan!!.maxSizeBytes?.let { "$it bytes" } ?: "—")
                         }
                     }
 
                     if(!scan!!.ndefRecordType.isNullOrBlank()) {
                         item {
                             SectionCard(title = stringResource(R.string.nfc_section_ndef)) {
-                                KeyValue("Тип записи", scan!!.ndefRecordType ?: "—")
-                                KeyValue("Содержимое", scan!!.ndefContent ?: "—")
+                                KeyValue("Record type", scan!!.ndefRecordType ?: "—")
+                                KeyValue("Content", scan!!.ndefContent ?: "—")
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Row(
                                     modifier = Modifier
@@ -421,7 +421,7 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                                     horizontalArrangement = Arrangement.Center,
                                 ) {
                                     Text(
-                                        text = if(showHex) "Скрыть HEX" else "Показать HEX",
+                                        text = if(showHex) "Hide HEX" else "Show HEX",
                                         color = accent,
                                         fontWeight = FontWeight.SemiBold,
                                     )
@@ -436,18 +436,18 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                     item {
                         SectionCard(title = stringResource(R.string.nfc_section_analysis)) {
                             KeyValue("NTAG", scan!!.ntagType ?: "—")
-                            KeyValue("Read-only", scan!!.isReadOnly?.let { if(it) "Да" else "Нет" } ?: "—")
+                            KeyValue("Read-only", scan!!.isReadOnly?.let { if(it) "Yes" else "No" } ?: "—")
                             KeyValue(
                                 "Password protection",
                                 when {
                                     scan!!.passwordProtectionSupported != true -> "—"
-                                    scan!!.passwordProtectionEnabled == true -> "Включено"
-                                    scan!!.passwordProtectionEnabled == false -> "Выключено"
-                                    else -> "Неизвестно"
+                                    scan!!.passwordProtectionEnabled == true -> "Enabled"
+                                    scan!!.passwordProtectionEnabled == false -> "Disabled"
+                                    else -> "Unknown"
                                 },
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            KeyValue("Вердикт", scan!!.analysisVerdict)
+                            KeyValue("Verdict", scan!!.analysisVerdict)
                         }
                     }
 
@@ -460,7 +460,7 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                                     .filter { it.isNotEmpty() }
                                     .toList()
                                 if(lines.isEmpty()) {
-                                    KeyValue("Тип", "EMV карта")
+                                    KeyValue("Тип", "EMV card")
                                 } else {
                                     lines.forEach { line ->
                                         val idx = line.indexOf(':')
@@ -505,14 +505,14 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable {
-                                        emulationName = "Копия ${scan!!.type.ifBlank { "метки" }}"
+                                        emulationName = "Copy ${scan!!.type.ifBlank { "метки" }}"
                                         showCopyDialog = true
                                     },
                                 accentColor = accent,
                                 cornerRadius = 12.dp,
                             ) {
                                 Text(
-                                    text = "Копировать метку для эмуляции",
+                                    text = "Copy tag for emulation",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = accent,
                                     fontWeight = FontWeight.SemiBold,
@@ -521,7 +521,7 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
                             }
                         } else {
                             Text(
-                                text = "Эту метку эмулировать не получится",
+                                text = "This tag cannot be emulated",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
@@ -551,7 +551,7 @@ fun NfcResultScreen(navController: NavController, viewModel: NfcViewModel, scanI
             confirmButton = {
                 com.droid.wolfv.AccentButton(
                     onClick = {
-                        val name = emulationName.trim().ifBlank { "Копия метки" }
+                        val name = emulationName.trim().ifBlank { "Tag copy" }
                         val url = buildEmulationUrl(scan)
                         val tags = NfcTagEmulationStore.loadTags(context)
                         val copy = EmulatedNfcTag(
@@ -604,7 +604,7 @@ private fun NfcTopBar(
         actions = {
             if(onHistory != null) {
                 DolphyIconButton(onClick = onHistory) {
-                    Icon(Icons.Outlined.History, contentDescription = "История")
+                    Icon(Icons.Outlined.History, contentDescription = "History")
                 }
             }
         },

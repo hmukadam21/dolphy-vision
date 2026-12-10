@@ -132,29 +132,29 @@ object MyCamEngine {
 
         val localIp = localIpv4()
         if (localIp == null) {
-            onLog("Не удалось определить локальный IP — проверьте подключение к Wi-Fi")
+            onLog("Could not determine local IP — check your Wi-Fi connection")
             return ScanResult(null, false, 0)
         }
         val (addr, ifName) = localIp
         val prefix = addr.hostAddress?.substringBeforeLast('.')
         if (prefix == null) {
-            onLog("Не удалось определить подсеть")
+            onLog("Could not determine the subnet")
             return ScanResult(null, false, 0)
         }
-        onLog("Локальный IP: ${addr.hostAddress} ($ifName)")
-        onLog("Подсеть: $prefix.0/24, перебираю ${CREDENTIALS.size} стандартных паролей")
-        if (forceAll) onLog("Режим: проверка всех устройств сети")
+        onLog("Local IP: ${addr.hostAddress} ($ifName)")
+        onLog("Subnet: $prefix.0/24, trying ${CREDENTIALS.size} default passwords")
+        if (forceAll) onLog("Mode: check all devices on the network")
 
         onStatus(Status.Searching)
         val openPorts = scanSubnet(prefix, onLog)
         if (openPorts.isEmpty()) {
-            onLog("Устройства с открытыми портами не найдены после двух проходов")
-            onLog("Проверьте: телефон в той же Wi-Fi сети, что камеры; изоляция клиентов (AP isolation) отключена")
+            onLog("No devices with open ports found after two passes")
+            onLog("Check: the phone is on the same Wi-Fi network as the cameras; client isolation (AP isolation) is off")
             return ScanResult(null, false, 0)
         }
-        onLog("Найдено устройств с открытыми портами: ${openPorts.size}")
+        onLog("Devices with open ports found: ${openPorts.size}")
         openPorts.forEach { (ip, ports) ->
-            onLog("$ip: открытые порты ${ports.sorted().joinToString()}")
+            onLog("$ip: open ports ${ports.sorted().joinToString()}")
         }
 
         val hosts = openPorts.entries
@@ -173,40 +173,40 @@ object MyCamEngine {
                 val page = httpGet("$baseUrl/", authHeader = null)
                 if (page == null) {
                     onStatus(Status.NoReply)
-                    onLog("$ip: нет ответа на запрос")
+                    onLog("$ip: no response to request")
                     onStatus(Status.NextDevice)
                     continue
                 }
                 hostsResponded++
                 if (!forceAll && !detectCamera(page)) {
-                    onLog("$ip: устройство ответило, но не похоже на камеру")
+                    onLog("$ip: device responded, but doesn't look like a camera")
                     onStatus(Status.NextDevice)
                     continue
                 }
                 cameraSeen = true
                 if (forceAll) {
-                    onLog("$ip: принудительная проверка устройства (HTTP $httpPort)")
+                    onLog("$ip: forced device check (HTTP $httpPort)")
                 } else {
-                    onLog("$ip: найдена веб-камера (HTTP $httpPort)")
+                    onLog("$ip: webcam found (HTTP $httpPort)")
                 }
                 onStatus(Status.CheckingPassword)
 
                 val target = probeCamera(ip, ports, baseUrl, page, onLog)
                 if (target != null) return ScanResult(target, true, hostsResponded)
 
-                onLog("$ip: видео получить не удалось — ни один пароль не подошёл или поток не найден")
+                onLog("$ip: could not get video — no password matched or no stream found")
                 onStatus(Status.NextDevice)
             } else {
                 val rtspPort = ports.firstOrNull(RTSP_PORTS::contains) ?: continue
                 cameraSeen = true
-                onLog("$ip: открыт RTSP-порт $rtspPort")
+                onLog("$ip: RTSP port open $rtspPort")
                 onStatus(Status.CheckingPassword)
                 val found = probeRtspOnly(ip, rtspPort, onLog)
                 if (found != null) {
-                    onLog("$ip: RTSP-поток доступен (${found.second.label})")
+                    onLog("$ip: RTSP stream available (${found.second.label})")
                     return ScanResult(CameraTarget.Rtsp(found.first), true, hostsResponded)
                 }
-                onLog("$ip: RTSP-поток недоступен ни с одним паролем из списка")
+                onLog("$ip: RTSP stream not available with any password in the list")
                 onStatus(Status.NextDevice)
             }
         }
@@ -228,26 +228,26 @@ object MyCamEngine {
         for (path in mjpegCandidates) {
             val url = if (path.startsWith("http")) path else baseUrl + path
             if (isMjpegStream(url, null)) {
-                onLog("$ip: найден MJPEG-поток без авторизации $path")
+                onLog("$ip: MJPEG stream found without auth $path")
                 return CameraTarget.Mjpeg(url, null)
             }
         }
         for (path in snapshotCandidates) {
             val url = if (path.startsWith("http")) path else baseUrl + path
             if (isJpegSnapshot(url, null)) {
-                onLog("$ip: доступен поток снимков без авторизации $path")
+                onLog("$ip: snapshot stream available without auth $path")
                 return CameraTarget.Snapshot(url, null)
             }
         }
 
         for (cred in CREDENTIALS) {
-            onLog("$ip: проверяю логин ${cred.label}")
+            onLog("$ip: checking login ${cred.label}")
             val auth = cred.basicHeader
 
             for (path in mjpegCandidates) {
                 val url = if (path.startsWith("http")) path else baseUrl + path
                 if (isMjpegStream(url, auth)) {
-                    onLog("$ip: пароль подошёл (${cred.label}), MJPEG-поток $path")
+                    onLog("$ip: password matched (${cred.label}), MJPEG stream $path")
                     return CameraTarget.Mjpeg(url, auth)
                 }
             }
@@ -255,7 +255,7 @@ object MyCamEngine {
             for (path in snapshotCandidates) {
                 val url = if (path.startsWith("http")) path else baseUrl + path
                 if (isJpegSnapshot(url, auth)) {
-                    onLog("$ip: пароль подошёл (${cred.label}), поток снимков $path")
+                    onLog("$ip: password matched (${cred.label}), snapshot stream $path")
                     return CameraTarget.Snapshot(url, auth)
                 }
             }
@@ -264,11 +264,11 @@ object MyCamEngine {
                 val url = rtspUrlWithCredentials(raw, cred)
                 when (rtspProbe(url, auth)) {
                     RtspProbe.OK -> {
-                        onLog("$ip: пароль подошёл (${cred.label}), RTSP-поток отвечает")
+                        onLog("$ip: password matched (${cred.label}), RTSP stream responds")
                         return CameraTarget.Rtsp(url)
                     }
-                    RtspProbe.BAD_AUTH -> onLog("$ip: RTSP-сервер отклонил логин ${cred.user} (401)")
-                    RtspProbe.FAIL -> onLog("$ip: RTSP-сервер не ответил на DESCRIBE")
+                    RtspProbe.BAD_AUTH -> onLog("$ip: RTSP server rejected login ${cred.user} (401)")
+                    RtspProbe.FAIL -> onLog("$ip: RTSP server did not respond to DESCRIBE")
                 }
             }
 
@@ -277,7 +277,7 @@ object MyCamEngine {
                 for (path in RTSP_PATHS) {
                     val url = "rtsp://${cred.user}:${cred.password}@$ip:$rtspPort$path"
                     if (rtspProbe(url, auth) == RtspProbe.OK) {
-                        onLog("$ip: пароль подошёл (${cred.label}), RTSP-поток по пути $path")
+                        onLog("$ip: password matched (${cred.label}), RTSP stream at path $path")
                         return CameraTarget.Rtsp(url)
                     }
                 }
@@ -289,7 +289,7 @@ object MyCamEngine {
 
     private fun probeRtspOnly(ip: String, port: Int, onLog: (String) -> Unit): Pair<String, Credentials>? {
         for (cred in CREDENTIALS) {
-            onLog("$ip: проверяю логин ${cred.label}")
+            onLog("$ip: checking login ${cred.label}")
             for (path in RTSP_PATHS) {
                 val url = "rtsp://${cred.user}:${cred.password}@$ip:$port$path"
                 if (rtspProbe(url, cred.basicHeader) == RtspProbe.OK) return url to cred
@@ -316,9 +316,9 @@ object MyCamEngine {
             }.awaitAll().filterNotNull().groupBy({ it.first }, { it.second })
         }
 
-        val first = runPass("Сканирую 254 адреса × ${ports.size} портов…")
+        val first = runPass("Scanning 254 addresses × ${ports.size} ports…")
         if (first.isNotEmpty()) return@coroutineScope first
-        runPass("Первый проход ничего не нашёл — повторяю сканирование…")
+        runPass("First pass found nothing — scanning again…")
     }
 
     private fun portOpen(ip: String, port: Int): Boolean = try {
