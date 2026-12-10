@@ -75,7 +75,7 @@ fun NfcAudioSpooferScreen(
 
     var expanded by remember { mutableStateOf(false) }
     val pages = listOf(
-        "dolphy" to "Dolphy (По умолчанию)",
+        "dolphy" to "WolfV (Default)",
         "wifi" to "Бесплатный Wi-Fi",
         "error" to "Ошибка (Chrome стиль)",
         "vpn" to "VPN Сервис"

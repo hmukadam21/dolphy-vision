@@ -122,8 +122,8 @@ class RootHidController : HidController {
 
                 # Create strings
                 mkdir -p strings/0x409
-                echo "Dolphy" > strings/0x409/manufacturer
-                echo "Dolphy HID Device" > strings/0x409/product
+                echo "WolfV" > strings/0x409/manufacturer
+                echo "WolfV HID Device" > strings/0x409/product
                 echo "123456" > strings/0x409/serialnumber
 
                 # Create configuration

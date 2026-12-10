@@ -161,7 +161,7 @@ fun PcHidWorkspaceScreen(
     var flipperMacRunning by remember { mutableStateOf(false) }
     var flipperMacProgress by remember { mutableStateOf(0f) }
     var flipperMacJob by remember { mutableStateOf<Job?>(null) }
-    var noteText by remember { mutableStateOf("Hello from Dolphy!") }
+    var noteText by remember { mutableStateOf("Hello from WolfV!") }
     var targetUrl by remember { mutableStateOf("") }
     var notepadRunning by remember { mutableStateOf(false) }
     var notepadJob by remember { mutableStateOf<Job?>(null) }

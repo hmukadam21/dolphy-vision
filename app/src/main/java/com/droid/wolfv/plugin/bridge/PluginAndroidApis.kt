@@ -183,7 +183,7 @@ class PluginAndroidApis(
         return try {
             val nm = appCtx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             if (Build.VERSION.SDK_INT >= 26) {
-                val ch = NotificationChannel(channelId, "Dolphy Plugins", NotificationManager.IMPORTANCE_DEFAULT)
+                val ch = NotificationChannel(channelId, "WolfV Plugins", NotificationManager.IMPORTANCE_DEFAULT)
                 nm.createNotificationChannel(ch)
             }
             val n = NotificationCompat.Builder(appCtx, channelId)

@@ -6,8 +6,8 @@ import androidx.compose.ui.graphics.Color
 val DarkBackground = Color(0xFF0F0E0D)
 val LightBackground = Color(0xFFF9F9F9)
 val BrighterSurface = Color(0xFF22201E)
-val OrangeAccent = Color(0xFFFF6600)
-val OrangeBorder = Color(0xFFFFCC80)
+val OrangeAccent = Color(0xFF639DF0)
+val OrangeBorder = Color(0xFFA5CFFC)
 val TextWhite = Color(0xFFFFFFFF)
 val TextGray = Color(0xFFCFD8DC)
 val GreenSuccess = Color(0xFFB9F6CA)
@@ -41,10 +41,10 @@ val SurfaceElevated = Color(0xFF252540)
 
 
 
-val OrangeGradientStart = Color(0xFFFF6B00)
-val OrangeGradientMiddle = Color(0xFFF98022)
-val OrangeGradientEnd = Color(0xFFFFD600)
-val OrangeGradientDeep = Color(0xFFFF2200)
+val OrangeGradientStart = Color(0xFF03215C)
+val OrangeGradientMiddle = Color(0xFF124BAB)
+val OrangeGradientEnd = Color(0xFF639DF0)
+val OrangeGradientDeep = Color(0xFF010617)
 
 
 val GradientDarkStart = Color(0xFF0D0D0D)
@@ -61,8 +61,8 @@ val ShadowDark = Color(0xFF000000)
 val ShadowLight = Color(0xFF1A1A1A)
 
 
-val GlowAccent = Color(0x40F98022)
-val GlowAccentIntense = Color(0x60F98022)
+val GlowAccent = Color(0x40639DF0)
+val GlowAccentIntense = Color(0x60639DF0)
 val GlowHighlight = Color(0x80FFFFFF)
 
 
@@ -144,10 +144,10 @@ fun getGlowColor(accentColor: Color): Color {
 fun getSplashGradientColors(accentColor: Color): List<Color> {
     return when (accentColor) {
         OrangeAccent -> listOf(
-            Color(0xFF1A0A00),
-            Color(0xFF2D1200),
+            Color(0xFF010617),
+            Color(0xFF03215C),
             Color(0xFF1B263B),
-            Color(0xFF2D1200)
+            Color(0xFF03215C)
         )
         RedThemeAccent -> listOf(
             Color(0xFF1A0000),
