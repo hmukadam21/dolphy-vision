@@ -197,11 +197,11 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_IOS" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_WINDOWS" />
-                <action android:name="com.droid.dolphy.action.BLE_STOP_ALL" />
+                <action android:name="com.droid.wolfv.action.TOGGLE_IOS" />
+                <action android:name="com.droid.wolfv.action.TOGGLE_SAMSUNG" />
+                <action android:name="com.droid.wolfv.action.TOGGLE_ANDROID" />
+                <action android:name="com.droid.wolfv.action.TOGGLE_WINDOWS" />
+                <action android:name="com.droid.wolfv.action.BLE_STOP_ALL" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -213,16 +213,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_UP" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_DOWN" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_LEFT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_RIGHT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_OK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BACK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_IOS" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_WINDOWS" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_UP" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_DOWN" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_LEFT" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_RIGHT" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_OK" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_BACK" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_BLE_IOS" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_BLE_ANDROID" />
+                <action android:name="com.droid.wolfv.action.FLIPPER_WIDGET_BLE_WINDOWS" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

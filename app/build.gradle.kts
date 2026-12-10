@@ -14,11 +14,11 @@ plugins {
 
 
 android {
-    namespace = "com.droid.dolphy"
+    namespace = "com.droid.wolfv"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.droid.dolphy"
+        applicationId = "com.droid.wolfv"
         minSdk = 26
         targetSdk = 36
         versionCode = 26
