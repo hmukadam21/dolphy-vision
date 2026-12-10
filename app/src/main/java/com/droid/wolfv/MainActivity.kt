@@ -1035,6 +1035,7 @@ fun MainScaffold(
             composable("nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("other/nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("dolphy_zero") { DolphyZeroScreen(screenNavController) }
+            composable("how_to_use") { HowToUseScreen(screenNavController) }
             composable("nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("other/nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("nfc_write_menu") { NfcWriteMenuScreen(screenNavController, nfcViewModel) }
@@ -3105,6 +3106,19 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
                                 Text(stringResource(R.string.settings_plugins), style = MaterialTheme.typography.bodyLarge)
                                 Text(
                                     stringResource(R.string.settings_plugins_summary),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        SettingsItem(onClick = { navController.navigate("how_to_use") }) {
+                            Icon(Icons.Default.Info, null, tint = accentColor, modifier = Modifier.size(22.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("How to use", style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    "Guide to WolfV's tools",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
