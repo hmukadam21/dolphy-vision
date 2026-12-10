@@ -325,7 +325,7 @@ private fun MiniFirmwareScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Flipper Zero style lockscreen",
+                    text = "WolfV device mode",
                     color = accent.copy(alpha = 0.85f),
                     fontFamily = FontFamily.Monospace,
                     style = MaterialTheme.typography.bodySmall

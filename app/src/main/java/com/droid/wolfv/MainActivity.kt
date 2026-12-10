@@ -1034,6 +1034,7 @@ fun MainScaffold(
             }
             composable("nfc_tools") { NfcToolsScreen(screenNavController) }
             composable("other/nfc_tools") { NfcToolsScreen(screenNavController) }
+            composable("dolphy_zero") { DolphyZeroScreen(screenNavController) }
             composable("nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("other/nfc_erase") { NfcEraseScreen(screenNavController, nfcViewModel) }
             composable("nfc_write_menu") { NfcWriteMenuScreen(screenNavController, nfcViewModel) }
@@ -3664,12 +3665,24 @@ fun SettingsScreen(spamViewModel: SpamViewModel, dolphyViewModel: DolphyViewMode
             }
 
             item {
+                var zeroTaps by remember { mutableStateOf(0) }
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "WolfV ($appVersion)\nProtected by GNU GPL",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            indication = null,
+                            interactionSource = remember { MutableInteractionSource() }
+                        ) {
+                            zeroTaps++
+                            if (zeroTaps >= 5) {
+                                zeroTaps = 0
+                                navController.navigate("dolphy_zero") { launchSingleTop = true }
+                            }
+                        },
                     textAlign = TextAlign.Center
                 )
             }
