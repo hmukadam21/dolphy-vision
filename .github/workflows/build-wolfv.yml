@@ -1,12 +1,16 @@
 name: Build WolfV
 
-# Builds the WolfV rebrand (branch build/wolfv-1, off original Dolphy 2.6)
-# into a debug APK. Output is renamed to WolfV-1.0.apk.
+# Builds the WolfV rebrand (branch build/wolfv-1, off original Dolphy 2.6) into a debug APK named
+# WolfV-<versionName>.apk, keeps it as a build artifact, and publishes it as a GitHub Release
+# (tag wolfv-v<versionName>) so every build has a direct download link with no sign-in and no expiry.
 
 on:
   push:
     branches: [build/wolfv-1]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -33,17 +37,42 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      - name: Read version
+        id: ver
+        run: |
+          V=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          test -n "$V"
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          echo "WolfV version $V"
+
       - name: Assemble debug APK
         run: gradle :app:assembleDebug --stacktrace --no-daemon
 
       - name: Rename APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/*.apk "out/WolfV-1.0.apk"
+          cp app/build/outputs/apk/debug/*.apk "out/WolfV-${{ steps.ver.outputs.v }}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WolfV-1.0
-          path: out/WolfV-1.0.apk
+          name: WolfV-${{ steps.ver.outputs.v }}
+          path: out/WolfV-${{ steps.ver.outputs.v }}.apk
           retention-days: 14
+
+      - name: Publish release (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: ${{ steps.ver.outputs.v }}
+        run: |
+          TAG="wolfv-v$V"
+          APK="out/WolfV-$V.apk"
+          NOTES="WolfV $V (debug build) from branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7}. Install: download WolfV-$V.apk below and open it on the phone."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$APK" --title "WolfV $V" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
+          echo "Direct link: https://github.com/$GH_REPO/releases/download/$TAG/WolfV-$V.apk"
