@@ -33,6 +33,16 @@ private val howToSections: List<Pair<String, String>> = listOf(
         "actions need Root or Shizuku — WolfV works without them, but " +
         "modules marked root/Shizuku unlock more when available. Set " +
         "Shizuku up from Settings.",
+    "Hidden Camera Detector" to
+        "Under OTHER. Tap Scan to check the Wi-Fi you're on and nearby " +
+        "Bluetooth for cameras and rogue devices. It flags IP cameras by " +
+        "their open RTSP/ONVIF ports and by the device maker (Hikvision, " +
+        "Dahua, Wyze, Ring, etc.), and sweeps Bluetooth for wireless " +
+        "cameras and trackers, then gives a plain verdict. Note: a phone " +
+        "can only find cameras that are on the network or broadcasting " +
+        "wirelessly — an offline SD-card camera with no radio can't be " +
+        "found by any app, so also check physically (lenses glint in the " +
+        "dark). Free, no paywall.",
     "Infrared (IR)" to
         "Universal Remotes: ready-made remotes for TVs, ACs, audio and " +
         "projectors. Flipper Remotes: browse the bundled IR database by " +
