@@ -711,6 +711,7 @@ fun MaterialCard(
     containerType: String = "surface",
     contentPadding: Dp = 16.dp,
     shape: Shape? = null,
+    onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -725,7 +726,7 @@ fun MaterialCard(
     }
 
     Card(
-        modifier = modifier,
+        modifier = if (onClick != null) modifier.clickable { onClick() } else modifier,
         shape = resolvedShape,
         colors = CardDefaults.cardColors(
             containerColor = containerColor

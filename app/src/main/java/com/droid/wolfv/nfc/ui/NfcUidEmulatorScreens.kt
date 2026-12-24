@@ -92,7 +92,6 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 @Composable
 fun NfcUidEmulatorScreen(navController: NavController, viewModel: UidEmulatorViewModel = viewModel()) {
-    com.droid.wolfv.rememberAutoRadio(com.droid.wolfv.AutoRadio.NFC)
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
 
