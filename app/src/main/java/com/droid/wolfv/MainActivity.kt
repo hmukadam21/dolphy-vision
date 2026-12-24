@@ -141,7 +141,7 @@ import org.json.JSONObject
 import rikka.shizuku.Shizuku
 import kotlin.random.Random
 enum class SpamType {
-    CONTINUITY, EASY_SETUP, FAST_PAIR, SWIFT_PAIR, XIAOMI, VIVO, PHANTOM
+    CONTINUITY, EASY_SETUP, FAST_PAIR, SWIFT_PAIR, XIAOMI, VIVO, PHANTOM, IBEACON, TRACKER
 }
 
 data class ContinuityMode(
@@ -2771,6 +2771,55 @@ fun BleSpamScreen(viewModel: SpamViewModel, onSectionClick: (BleSection) -> Unit
                     fullyRounded = true,
                 )
             }
+        }
+
+        item {
+            Text(
+                text = "Trackers & Beacons",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        item {
+            AnimatedBleButton(
+                text = "iBeacon Flood",
+                isActive = spammingStates[Pair(SpamType.IBEACON, null)] == true,
+                onClick = { ensureBluetoothEnabled { viewModel.toggleBleSpam(SpamType.IBEACON, null) } },
+                blinkIntervalMs = bleDelay.toLong(),
+                modifier = Modifier.fillMaxWidth(),
+                fullyRounded = true
+            )
+        }
+        item {
+            AnimatedBleButton(
+                text = "Find My (AirTag)",
+                isActive = spammingStates[Pair(SpamType.TRACKER, TrackerSpamKind.FINDMY)] == true,
+                onClick = { ensureBluetoothEnabled { viewModel.toggleBleSpam(SpamType.TRACKER, TrackerSpamKind.FINDMY) } },
+                blinkIntervalMs = bleDelay.toLong(),
+                modifier = Modifier.fillMaxWidth(),
+                fullyRounded = true
+            )
+        }
+        item {
+            AnimatedBleButton(
+                text = "Find Hub (Samsung)",
+                isActive = spammingStates[Pair(SpamType.TRACKER, TrackerSpamKind.FINDHUB)] == true,
+                onClick = { ensureBluetoothEnabled { viewModel.toggleBleSpam(SpamType.TRACKER, TrackerSpamKind.FINDHUB) } },
+                blinkIntervalMs = bleDelay.toLong(),
+                modifier = Modifier.fillMaxWidth(),
+                fullyRounded = true
+            )
+        }
+        item {
+            AnimatedBleButton(
+                text = "Tile Tracker",
+                isActive = spammingStates[Pair(SpamType.TRACKER, TrackerSpamKind.TILE)] == true,
+                onClick = { ensureBluetoothEnabled { viewModel.toggleBleSpam(SpamType.TRACKER, TrackerSpamKind.TILE) } },
+                blinkIntervalMs = bleDelay.toLong(),
+                modifier = Modifier.fillMaxWidth(),
+                fullyRounded = true
+            )
         }
 
         item {

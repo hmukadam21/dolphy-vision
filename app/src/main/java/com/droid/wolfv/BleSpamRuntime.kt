@@ -158,6 +158,8 @@ object BleSpamRuntime {
             SpamType.XIAOMI -> XiaomiQuickConnect()
             SpamType.VIVO -> VivoSpam(subtype as? VivoDevice.Type ?: VivoDevice.Type.TWS)
             SpamType.PHANTOM -> BluetoothPhantomSpammer()
+            SpamType.IBEACON -> IBeaconSpam()
+            SpamType.TRACKER -> TrackerSpam(subtype as? TrackerSpamKind ?: TrackerSpamKind.FINDMY)
         }
     }
 
