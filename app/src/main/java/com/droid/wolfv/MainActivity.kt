@@ -1001,6 +1001,8 @@ fun MainScaffold(
             composable("other/lan_camera_scan") { CameraNetworkScanScreen(screenNavController) }
             composable("camera_detector") { com.droid.wolfv.network.HiddenCameraDetectorScreen(screenNavController) }
             composable("other/camera_detector") { com.droid.wolfv.network.HiddenCameraDetectorScreen(screenNavController) }
+            composable("uid_emulator") { com.droid.wolfv.nfc.ui.NfcUidEmulatorScreen(screenNavController) }
+            composable("other/uid_emulator") { com.droid.wolfv.nfc.ui.NfcUidEmulatorScreen(screenNavController) }
             composable("lan_camera_results") { CameraNetworkResultsScreen(screenNavController) }
             composable("other/lan_camera_results") { CameraNetworkResultsScreen(screenNavController) }
             composable("my_cam") { MyCamScreen(screenNavController) }

@@ -246,6 +246,28 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/whisperpair_file_paths" />
         </provider>
+        <activity
+            android:name=".nfc.uid.UidCardPickerActivity"
+            android:exported="false"
+            android:label="@string/uidemu_title"
+            android:showWhenLocked="true"
+            android:theme="@style/Theme.Dolphy"
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".UidEmulatorTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_nfc_contactless"
+            android:label="@string/uidemu_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
     </application>
 
 </manifest>

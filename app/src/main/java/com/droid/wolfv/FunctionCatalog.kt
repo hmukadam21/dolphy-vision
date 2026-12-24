@@ -97,6 +97,7 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
         sections += OtherSections.OTHER to listOf(
             FunctionDestination(Icons.Default.Videocam, "Hidden Camera Detector", "Scan Wi-Fi + Bluetooth for cameras and rogue devices that may be watching you", "other/camera_detector", OtherSections.OTHER),
             FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
+            FunctionDestination(Icons.Default.Contactless, "NFC Card Emulator", "Emulate a saved card's UID (needs Shizuku/root; chipset-dependent)", "other/uid_emulator", OtherSections.OTHER),
             FunctionDestination(Icons.Default.QrCodeScanner, qrTitle, qrDesc, "other/qr_tools", OtherSections.OTHER),
             FunctionDestination(Icons.Filled.WifiOff, "WI-FI Attacks", netHubDesc, "other/network_diagnostic_hub", OtherSections.OTHER),
             FunctionDestination(Icons.Default.Cast, tvCastTitle, tvCastDesc, "other/smarttv_cast", OtherSections.OTHER),
